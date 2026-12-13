@@ -1,0 +1,23 @@
+{
+  "name": "assurauto-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API backend AssurAuto",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mssql": "^12.8.4",
+    "msnodesqlv8": "^6.3.1"
+  },
+  "allowScripts": {
+    "msnodesqlv8@6.3.1": true
+  }
+}
