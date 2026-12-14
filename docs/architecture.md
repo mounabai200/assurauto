@@ -114,7 +114,7 @@ Le script `apps/backend/src/database/init-schema.sql` crée le schéma relationn
 
 `InsuranceContracts` est une extension métier absente du diagramme UML ; le lien depuis `Claim` est donc facultatif dans ce schéma. À confirmer avec l'enseignant si les contrats doivent faire partie du périmètre UML.
 
-Pour initialiser ou mettre à jour le schéma, exécuter `apps/backend/src/database/init-schema.sql` dans SQL Server Management Studio (SSMS). Le script migre les anciens statuts connus vers les valeurs de l'UML et s'arrête explicitement si une donnée ne peut pas être convertie.
+Pour initialiser le schéma, lancer `npm run db:init` depuis la racine du dépôt. Attention : en SQL Server, un `THROW` n'arrête que le lot en cours ; les lots suivants (après `GO`) s'exécutent quand même.
 
 Les fichiers binaires ne sont pas stockés dans SQL Server ; seules leurs métadonnées et clés de stockage y figurent. Le stockage local de l'application ne conserve pas de jetons ou pièces sensibles sans protection adaptée.
 
