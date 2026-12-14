@@ -122,7 +122,14 @@ Les fichiers binaires ne sont pas stockés dans SQL Server ; seules leurs métad
 
 Préfixe : `/api/v1`.
 
-- `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh`
+Les routes d'authentification implémentées à ce stade sont :
+
+- `POST /auth/register` : crée un compte assuré et retourne un jeton Bearer.
+- `POST /auth/login` : vérifie les identifiants et retourne un jeton Bearer.
+
+Les autres routes prévues mais pas encore implémentées sont :
+
+- `POST /auth/refresh`
 - `GET /me`, `GET /vehicles`, `POST /vehicles`
 - `POST /claims`, `GET /claims`, `GET /claims/:claimId`
 - `POST /claims/:claimId/documents`, `DELETE /claims/:claimId/documents/:documentId`

@@ -24,9 +24,15 @@ Le script crée les tables `Users`, `Vehicles`, `InsuranceContracts`, `Claims`, 
 
 Depuis `apps/backend`, installez les dépendances avec `npm install`. Copiez `.env.example` vers `.env`, puis adaptez les paramètres de connexion. En local, l'authentification Windows est configurée par défaut ; elle nécessite le pilote ODBC SQL Server indiqué dans `.env`. Démarrez l'API avec `npm run dev`, puis vérifiez `http://localhost:3000/api/v1/health/db`. Une réponse `status: "ok"` confirme la connexion à SQL Server.
 
+Les premières routes d'authentification sont disponibles : `POST /api/v1/auth/register` et `POST /api/v1/auth/login`. Ajoutez une valeur secrète de 32 octets minimum dans `JWT_SECRET` de votre fichier `.env` avant de les utiliser. Vous pouvez en générer une avec `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Ne partagez pas cette valeur et ne la commitez jamais. Les mots de passe sont hachés avant d'être stockés. Lancez les tests avec `npm test`.
+
 ## Application mobile
 
 Depuis `apps/frontend`, installez les dépendances avec `npm install`, puis lancez Expo avec `npm start`. Le projet utilise le modèle JavaScript vierge d'Expo ; React Navigation et AsyncStorage sont installés pour les prochaines fonctionnalités, mais les écrans et la navigation métier restent à construire.
+
+Depuis l'écran d'accueil, le bouton « Tester la connexion à la base » vérifie le backend et SQL Server via `GET /api/v1/health/db`. Pour le Web local, l'URL par défaut est `http://localhost:3000/api/v1`. Le backend autorise par défaut l'origine Expo Web `http://localhost:8081`.
+
+Le formulaire « Créer un compte » utilise `POST /api/v1/auth/register`. La connexion et la conservation d'une session seront ajoutées dans une étape suivante ; définissez d'abord `JWT_SECRET` dans le `.env` du backend.
 
 ## Organisation du code
 

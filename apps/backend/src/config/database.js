@@ -95,4 +95,4 @@ async function closePool() {
   await pool.close();
 }
 
-module.exports = { getPool, closePool };
+module.exports = { getPool, closePool, sql };
